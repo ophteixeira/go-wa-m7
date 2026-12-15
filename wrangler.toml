@@ -1,0 +1,46 @@
+name = "go-wa"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false
+
+# Depois que o domínio estiver na Cloudflare, descomente (o DNS do subdomínio é criado sozinho):
+# routes = [{ pattern = "go.meudominio.com", custom_domain = true }]
+
+[vars]
+WA_NUMBER = "5585997990813"          # só dígitos: DDI + DDD + número (85 9 9799-0813)
+GA4_ID = ""                          # opcional, ex.: G-XXXXXXXXXX
+META_PIXEL_ID = ""                   # opcional, ex.: 123456789012345
+RETENTION_DAYS = "90"
+REDIRECT_DELAY_MS = "300"
+# Mensagens pré-preenchidas: catálogo fixo em src/mensagens.ts (link usa ?m=<codigo>)
+# API_KEY é secret: `npx wrangler secret put API_KEY`
+
+[[d1_databases]]
+binding = "DB"
+database_name = "go-wa"
+database_id = "9dbbbe17-9261-4a2c-8179-c942e10ce7b8"
+
+# Rate limit nativo do Workers (em memória, por IP; o IP não é gravado)
+[[ratelimits]]
+name = "WA_LIMITER"
+namespace_id = "1001"
+simple = { limit = 120, period = 60 }
+
+[[ratelimits]]
+name = "ENRICH_LIMITER"
+namespace_id = "1002"
+simple = { limit = 30, period = 60 }
+
+# Limpeza diária às 06:00 UTC (03:00 em Brasília)
+[triggers]
+crons = ["0 6 * * *"]
+
+[observability]
+enabled = true
+
+# Sem logs automáticos por requisição (registrariam URL/metadados da conexão).
+# Ficam só os console.log do código, que não contêm dado pessoal.
+[observability.logs]
+enabled = true
+invocation_logs = false
