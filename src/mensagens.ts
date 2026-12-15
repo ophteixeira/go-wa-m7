@@ -10,7 +10,7 @@
 export const MENSAGENS: Record<string, string> = {
   padrao: "Olá! Quero conversar com um especialista da M7.",
   investimentos: "Olá! Quero conversar com um especialista da M7 sobre investimentos.",
-  "conta-global": "Olá! Quero entender como investir no exterior com a Conta Global da M7.",
+  "investir-exterior": "Olá! Quero entender como investir no exterior com a M7.",
   "check-up-360": "Olá! Quero fazer o Check-Up Financeiro 360 da M7.",
   consorcio: "Olá! Quero entender como funciona o consórcio e simular uma carta de crédito.",
   credito: "Olá! Quero conversar sobre as opções de crédito da M7.",
